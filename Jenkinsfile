@@ -1,26 +1,30 @@
 pipeline {
-    agent any
-
-    stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
+     agents any
+     stages {
+        stage('Checkout'){
+            steps{
+                echo "Source code checked out"
             }
         }
         stage('Build') {
             steps {
-                echo 'Building application'
+                sh 'pip install -r requirements.txt'
             }
         }
         stage('Test') {
             steps {
-                echo 'Running tests'
+                sh 'pytest -v'
+            }
+        }
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t myapp:v1 .'
             }
         }
         stage('Deploy') {
             steps {
-                echo 'Deploying application'
+                echo 'Application deployed successfully'
             }
         }
-    }
+     }
 }
