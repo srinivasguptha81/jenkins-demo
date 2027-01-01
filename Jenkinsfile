@@ -1,7 +1,8 @@
 pipeline {
-     agents any
+     agent any
+
      stages {
-        stage('Checkout'){
+        stage('Checkout') {
             steps{
                 echo "Source code checked out"
             }
